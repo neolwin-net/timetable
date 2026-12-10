@@ -1,5 +1,6 @@
 async function loadTaskAnnouncements() {
   const status = document.getElementById('task-announcements-status');
+  const table = document.getElementById('task-announcements-table');
   const list = document.getElementById('task-announcements-list');
 
   try {
@@ -9,7 +10,10 @@ async function loadTaskAnnouncements() {
     const tasks = await response.json();
     if (!Array.isArray(tasks) || !tasks.every(task =>
       typeof task?.title === 'string' && task.title.trim() &&
-      (task.details === undefined || typeof task.details === 'string')
+      typeof task.subject === 'string' && task.subject.trim() &&
+      typeof task.dueDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(task.dueDate) &&
+      Number.isFinite(Date.parse(task.dueDate)) &&
+      new Date(task.dueDate).toISOString().slice(0, 10) === task.dueDate
     )) {
       throw new Error('Invalid task file');
     }
@@ -19,21 +23,27 @@ async function loadTaskAnnouncements() {
       return;
     }
 
-    const items = tasks.map(({ title, details }) => {
-      const item = document.createElement('li');
-      const heading = document.createElement('strong');
-      heading.textContent = title;
-      item.append(heading);
-      if (details) {
-        const description = document.createElement('p');
-        description.textContent = details;
-        item.append(description);
+    const dateFormat = new Intl.DateTimeFormat('en-GB', {
+      day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
+    });
+    tasks.forEach(({ title, subject, dueDate }) => {
+      const row = list.insertRow();
+      const titleCell = row.insertCell();
+      titleCell.textContent = title;
+      row.insertCell().textContent = subject;
+
+      const date = document.createElement('time');
+      date.dateTime = dueDate;
+      date.textContent = dateFormat.format(new Date(dueDate));
+      row.insertCell().append(date);
+
+      for (const cell of row.cells) {
+        cell.style.padding = '10px 12px';
+        cell.style.borderTop = '1px solid var(--border)';
       }
-      return item;
     });
 
-    list.append(...items);
-    list.hidden = false;
+    table.hidden = false;
     status.textContent = '';
   } catch {
     status.textContent = 'Task announcements are temporarily unavailable.';
