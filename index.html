@@ -91,7 +91,18 @@
         <h2 id="task-announcements-heading">Task announcements</h2>
       </div>
       <p id="task-announcements-status" role="status">Loading tasks…</p>
-      <ul id="task-announcements-list" hidden></ul>
+      <div id="task-announcements-table" style="overflow-x: auto" hidden>
+        <table style="width: 100%; text-align: left; border-collapse: collapse">
+          <thead>
+            <tr class="current-week-dates">
+              <th scope="col" style="padding: 10px 12px">Title</th>
+              <th scope="col" style="padding: 10px 12px">Subject</th>
+              <th scope="col" style="padding: 10px 12px">Due Date</th>
+            </tr>
+          </thead>
+          <tbody id="task-announcements-list"></tbody>
+        </table>
+      </div>
     </section>
   </main>
 
