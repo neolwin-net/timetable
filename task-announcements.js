@@ -26,7 +26,8 @@ async function loadTaskAnnouncements() {
     const dateFormat = new Intl.DateTimeFormat('en-GB', {
       day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
     });
-    tasks.forEach(({ title, subject, dueDate }) => {
+    const sortedTasks = tasks.toSorted((first, second) => first.dueDate.localeCompare(second.dueDate));
+    sortedTasks.forEach(({ title, subject, dueDate }) => {
       const row = list.insertRow();
       const titleCell = row.insertCell();
       titleCell.textContent = title;
