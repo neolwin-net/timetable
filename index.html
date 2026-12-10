@@ -85,9 +85,18 @@
       </div>
       <section id="schedule" class="schedule" aria-live="polite"></section>
     </section>
+
+    <section class="schedule-panel" style="margin-top: 24px" aria-labelledby="task-announcements-heading">
+      <div class="panel-heading">
+        <h2 id="task-announcements-heading">Task announcements</h2>
+      </div>
+      <p id="task-announcements-status" role="status">Loading tasks…</p>
+      <ul id="task-announcements-list" hidden></ul>
+    </section>
   </main>
 
   <footer>© <span id="year">2026</span> <strong>LWIN KO AUNG</strong>. All rights reserved.</footer>
   <script src="app.js"></script>
+  <script src="task-announcements.js"></script>
 </body>
 </html>
