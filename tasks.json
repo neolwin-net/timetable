@@ -1,27 +1,12 @@
 [
   {
-    "title": "Курсовая Работа Часть-3",
-    "subject": "Моделирование",
-    "dueDate": "2026-12-16"
-  },
-  {
-    "title": "Контрольная Работа-3",
+    "title": "Overall Test",
     "subject": "С++",
-    "dueDate": "2026-12-16"
-  },
-  {
-    "title": "Контрольная Работа-3",
-    "subject": "Русский Язык",
-    "dueDate": "2026-12-17"
+    "dueDate": "2026-12-23"
   },
   {
     "title": "Зачёт",
     "subject": "Русский Язык",
     "dueDate": "2026-12-24"
-  },
-  {
-    "title": "Report & Powerpoint",
-    "subject": "Project Management",
-    "dueDate": "2026-12-17"
   }
 ]
