@@ -10,6 +10,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .section-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid currentColor;
+      border-radius: 12px;
+      color: inherit;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .section-nav a:hover { text-decoration: underline; }
+    .section-nav a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+  </style>
 </head>
 <body>
   <div class="ambient" aria-hidden="true"></div>
@@ -48,6 +74,11 @@
       </div>
       <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">☀</button>
     </header>
+
+    <nav class="section-nav" aria-label="Page sections">
+      <a href="#onedrive-title">Study Material</a>
+      <a href="#task-announcements-heading">Task Announcement</a>
+    </nav>
 
     <section class="onedrive-card" aria-labelledby="onedrive-title">
       <div class="onedrive-icon" aria-hidden="true">
