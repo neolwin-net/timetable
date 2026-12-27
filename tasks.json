@@ -1,12 +1,27 @@
 [
   {
-    "title": "Overall Test",
-    "subject": "С++",
-    "dueDate": "2026-12-23"
+    "title": "Консультация",
+    "subject": "Моделирование",
+    "dueDate": "2027-1-14"
+  },
+  {
+    "title": "Экзамен",
+    "subject": "Моделирование",
+    "dueDate": "2027-1-15"
+  },
+  {
+    "title": "Консультация",
+    "subject": "C++",
+    "dueDate": "2027-1-18"
+  },
+  {
+    "title": "Экзамен",
+    "subject": "C++",
+    "dueDate": "2027-1-19"
   },
   {
     "title": "Зачёт",
-    "subject": "Русский Язык",
-    "dueDate": "2026-12-24"
+    "subject": "ИМС",
+    "dueDate": "2026-12-29"
   }
 ]
